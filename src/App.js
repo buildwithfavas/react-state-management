@@ -1,24 +1,28 @@
-import logo from './logo.svg';
+import Component from './redux/Component';
+import { Provider } from 'react-redux';
+import store from './redux/store';
 import './App.css';
+import Component2 from './zustand/Component2';
+import Component3 from './mobx/Component3';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Provider store={store}>
+      <div className="App">
+        <h2>Counter App By using Redux</h2>
+        <Component />
+      </div>
+
+
+      {/* zustand not need provider */}
+      <h2>Counter AppApp By using Zustand</h2>
+      <Component2 />
+
+      {/* mobx not need provider */}
+      <h2>Counter AppApp By using Mobx</h2>
+      <Component3 />
+    </Provider>
+
   );
 }
 
